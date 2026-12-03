@@ -1,139 +1,146 @@
+﻿using System.Linq;
+using System;
+
 namespace ConsoleApp15
+
 {
-    public abstract class Device
+    public interface ICalc
     {
-        public string Model { get; set; }
-        public string Characteristics { get; set; }
+        int Less(int valueToCompare);
+        int Greater(int valueToCompare);
 
-        public Device(string model, string characteristics)
-        {
-            Model = model;
-            Characteristics = characteristics;
-        }
+    };
 
-        public abstract void Sound();
+    public interface IOutput2
+    {
+        void ShowEven();
+        void ShowOdd();
 
-        public abstract void Show();
+    };
 
-        public abstract void Desc();
+
+    public interface ICalc2
+    {
+        int CountDistinct();
+        int EqualToValue(int valueToCompare);
+
+
     }
 
-    public class Kettle : Device
+    public class Array : ICalc, IOutput2, ICalc2
     {
-        public Kettle(string model, string characteristics)
-            : base(model, characteristics)
+        private int[] numbers;
+        public Array(int[] numbers)
         {
+            this.numbers = numbers;
         }
 
-        public override void Sound()
+        public int Less(int valueToCompare)
         {
-            Console.WriteLine("Fuuuu");
+            int count = 0;
+
+            foreach (int number in numbers)
+            {
+                if (number < valueToCompare)
+                {
+                    count++;
+
+                }
+
+            }
+            return count;
+
         }
 
-        public override void Show()
+        public int Greater(int valueToCompare)
         {
-            Console.WriteLine($"Kettle Model: {Model}");
+            int count = 0;
+            foreach (int number in numbers)
+            {
+                if (number > valueToCompare)
+                {
+                    count++;
+                }
+            }
+            return count;
         }
 
-        public override void Desc()
+
+
+        public void ShowEven()
         {
-            Console.WriteLine($"Characteristics: {Characteristics}");
+            foreach (int number in numbers)
+            {
+                if (number % 2 == 0)
+                {
+                    Console.WriteLine(number + " ");
+                }
+            }
+            Console.WriteLine();
         }
+
+
+
+        public void ShowOdd()
+        {
+            Console.WriteLine("Odd numbers:");
+            foreach (int number in numbers)
+            {
+                if (number % 2 != 0)
+                {
+                    Console.Write(number + " ");
+                }
+            }
+            Console.WriteLine();
+        }
+
+
+        public int CountDistinct()
+        {
+            return numbers.Distinct().Count();
+        }
+
+        public int EqualToValue(int valueToCompare)
+        {
+            int count = 0;
+            foreach (int number in numbers)
+            {
+                if (number == valueToCompare)
+                {
+                    count++;
+                }
+            }
+            return count;
+
+        }
+
+
+
+
     }
-
-    public class Microwave : Device
-    {
-        public Microwave(string model, string characteristics)
-            : base(model, characteristics)
-        {
-        }
-
-        public override void Sound()
-        {
-            Console.WriteLine("ck ck ");
-        }
-
-        public override void Show()
-        {
-            Console.WriteLine($"Microwave Model: {Model}");
-        }
-
-        public override void Desc()
-        {
-            Console.WriteLine($"Characteristics: {Characteristics}");
-        }
-    }
-
-    public class Car : Device
-    {
-        public Car(string model, string characteristics)
-            : base(model, characteristics)
-        {
-        }
-
-        public override void Sound()
-        {
-            Console.WriteLine("dgin dgin");
-        }
-
-        public override void Show()
-        {
-            Console.WriteLine($"Car Model: {Model}");
-        }
-
-        public override void Desc()
-        {
-            Console.WriteLine($"Characteristics: {Characteristics}");
-        }
-    }
-
-    public class Steamboat : Device
-    {
-        public Steamboat(string model, string characteristics)
-            : base(model, characteristics)
-        {
-        }
-
-        public override void Sound()
-        {
-            Console.WriteLine("Choo Choo");
-        }
-
-        public override void Show()
-        {
-            Console.WriteLine($"Steamboat Model: {Model}");
-        }
-
-        public override void Desc()
-        {
-            Console.WriteLine($"Characteristics: {Characteristics}");
-        }
-    }
-
     internal class Program
     {
         static void Main(string[] args)
         {
-            Kettle kettle = new Kettle("Bosch", "2000W, 1.7L");
-            Microwave microwave = new Microwave("Samsung", "800W, 20L");
-            Car car = new Car("BMW", "3.0 Engine, Automatic");
-            Steamboat steamboat = new Steamboat("Titanic", "Steam Engine");
+            Array arr = new Array(new int[] { 2, 5, 8, 5, 3, 15, 2, 7 });
 
-            kettle.Show();
-            kettle.Desc();
-            kettle.Sound();
 
-            microwave.Show();
-            microwave.Desc();
-            microwave.Sound();
+            Console.WriteLine("Less: " + arr.Less(5));
+            Console.WriteLine("Greater: " + arr.Greater(5));
 
-            car.Show();
-            car.Desc();
-            car.Sound();
 
-            steamboat.Show();
-            steamboat.Desc();
-            steamboat.Sound();
+            Console.Write("Even: ");
+            arr.ShowEven();
+
+            Console.Write("Odd: ");
+            arr.ShowOdd();
+
+            Console.WriteLine("Distinct: " + arr.CountDistinct());
+            Console.WriteLine("Equal: " + arr.EqualToValue(5));
+
+
+
+
         }
     }
 }
